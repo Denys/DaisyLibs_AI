@@ -1,0 +1,26 @@
+# DaisyVibe - VibeCoding Drum Machine
+# =====================================
+# An 808-style drum machine
+
+# Project: 808 Drum Machine
+# Platform: Daisy Patch
+
+## Kick Drum
+Deep 808 kick with long decay and punchy attack
+The kick should have that classic sub bass character
+
+## Snare Drum
+Tight 808 snare with crispy noise
+Medium decay with slight reverb tail
+
+## Hi-Hat
+Metallic closed hi-hat with short decay
+Open hi-hat with longer sustain
+
+## Sequencing
+4-step trigger sequencer for each drum
+Tempo-synced LFO for parameter modulation
+
+## Effects
+Subtle tape saturation on the master bus
+Sidechain compression from kick to other elements

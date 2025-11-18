@@ -1,0 +1,36 @@
+# DaisyVibe - VibeCoding Example
+# ===============================
+# This file describes a synthesizer voice using natural language.
+# The VibeCoding system will generate functional C++ code from these descriptions.
+
+# Project: Simple Subtractive Synth Voice
+# Platform: Daisy Seed
+
+## Oscillator Section
+A warm saw oscillator at 440Hz with slight detune
+A second saw oscillator detuned +5 cents for thickness
+
+## Filter Section
+Resonant lowpass filter with cutoff at 2kHz
+The filter should have a warm, analog character
+
+## Envelope Section
+Punchy amplitude envelope with fast attack
+Slow filter envelope for movement
+
+## Modulation
+Slow sine LFO at 0.5Hz for subtle vibrato
+
+## Effects
+Lush hall reverb with long decay
+Short stereo delay for width
+
+---
+# Generated code will create:
+# - 2x VibOscillator (saw, detuned)
+# - VibFilter (lowpass, 2kHz, resonant)
+# - VibADSR (punchy amp envelope)
+# - VibADSR (slow filter envelope)
+# - VibLFO (sine, 0.5Hz)
+# - VibReverb (hall, long decay)
+# - VibDelay (short, stereo)

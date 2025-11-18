@@ -1,0 +1,126 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build DaisyVibe Project",
+            "type": "shell",
+            "command": "make",
+            "args": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Upload to Daisy (DFU)",
+            "type": "shell",
+            "command": "make",
+            "args": ["program-dfu"],
+            "dependsOn": "Build DaisyVibe Project",
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Generate from VibeCoding",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/vibecoder.py",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}.cpp"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Create New Component",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/scaffold.py",
+                "component",
+                "${input:componentName}",
+                "--type",
+                "${input:componentType}"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Create New Project",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/scaffold.py",
+                "project",
+                "${input:projectName}",
+                "--platform",
+                "${input:platform}"
+            ],
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "componentName",
+            "description": "Name for the new component",
+            "type": "promptString"
+        },
+        {
+            "id": "componentType",
+            "description": "Component type",
+            "type": "pickString",
+            "options": [
+                "oscillator",
+                "filter",
+                "effect",
+                "envelope",
+                "modulator",
+                "utility",
+                "drum"
+            ]
+        },
+        {
+            "id": "projectName",
+            "description": "Name for the new project",
+            "type": "promptString"
+        },
+        {
+            "id": "platform",
+            "description": "Target Daisy platform",
+            "type": "pickString",
+            "options": [
+                "seed",
+                "patch",
+                "pod",
+                "petal",
+                "field",
+                "patch_sm"
+            ]
+        }
+    ]
+}

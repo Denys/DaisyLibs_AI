@@ -1,0 +1,25 @@
+# DaisyVibe - VibeCoding Guitar Pedal
+# =====================================
+# A multi-effect guitar pedal
+
+# Project: Tube Screamer + Delay + Reverb
+# Platform: Daisy Petal
+
+## Drive Section
+Warm tube overdrive with medium gain
+Tone control from dark to bright
+The character should be smooth, not harsh
+
+## Delay Section
+Analog-style delay with tape degradation
+Tempo-sync capability for 1/4 and dotted 1/8
+Modulated delay time for chorus-like effect
+High feedback for ambient swells
+
+## Reverb Section
+Lush spring reverb with shimmer
+Medium room size with dark damping
+
+## Signal Flow
+Input -> Drive -> Delay -> Reverb -> Output
+Each effect with true bypass switching

@@ -1,0 +1,42 @@
+{
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+
+    "files.associations": {
+        "*.h": "cpp",
+        "*.cpp": "cpp",
+        "*.vibe": "markdown"
+    },
+
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/daisyvibe/**",
+        "${workspaceFolder}/libDaisy/src/**",
+        "${workspaceFolder}/DaisySP/Source/**"
+    ],
+
+    "C_Cpp.default.defines": [
+        "USE_HAL_DRIVER",
+        "STM32H750xx",
+        "HSE_VALUE=16000000",
+        "CORE_CM7"
+    ],
+
+    "C_Cpp.default.compilerPath": "/usr/bin/arm-none-eabi-g++",
+    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.intelliSenseMode": "gcc-arm",
+
+    "cmake.configureOnOpen": true,
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+
+    "cortex-debug.armToolchainPath": "/usr/bin",
+    "cortex-debug.openocdPath": "/usr/bin/openocd",
+
+    "daisyvibe.defaultPlatform": "seed",
+    "daisyvibe.enableVibeCoding": true,
+    "daisyvibe.autoGenerateCode": false
+}
