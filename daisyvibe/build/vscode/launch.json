@@ -1,0 +1,48 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug (OpenOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceRoot}",
+            "executable": "${workspaceRoot}/build/${workspaceFolderBasename}.elf",
+            "device": "STM32H750IBKx",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32h7x.cfg"
+            ],
+            "svdFile": "${workspaceRoot}/libDaisy/core/STM32H750x.svd",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build DaisyVibe Project",
+            "showDevDebugOutput": "parsed"
+        },
+        {
+            "name": "Debug (ST-Link)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "stutil",
+            "cwd": "${workspaceRoot}",
+            "executable": "${workspaceRoot}/build/${workspaceFolderBasename}.elf",
+            "device": "STM32H750IBKx",
+            "svdFile": "${workspaceRoot}/libDaisy/core/STM32H750x.svd",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build DaisyVibe Project"
+        },
+        {
+            "name": "Attach to Running",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "openocd",
+            "cwd": "${workspaceRoot}",
+            "executable": "${workspaceRoot}/build/${workspaceFolderBasename}.elf",
+            "device": "STM32H750IBKx",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32h7x.cfg"
+            ],
+            "svdFile": "${workspaceRoot}/libDaisy/core/STM32H750x.svd"
+        }
+    ]
+}
